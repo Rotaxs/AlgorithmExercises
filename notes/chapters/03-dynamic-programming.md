@@ -139,5 +139,88 @@ void solve() {
 }
 ```
 
+## 可达性 DP
+
+[**牛客周赛 Round 168**](https://ac.nowcoder.com/acm/contest/142559/G)
+
+> 题目大意：有两堆物品，一堆有 $n$ 个物品，一堆有 $m$ 个物品，每堆物品按照从顶到底的顺序给出，每个物品有价值和标志
+> 
+> - 若刚取出的物品的标志为 0，则下次可以从任意一非空堆中取物品
+> - 若刚取出的物品的标志是 1，则下次只能从另一堆取物品，如果另一堆为空，则结束
+> 
+> 要求取出 $k$ 件物品的最大价值，如果无法取出 $k$ 件物品，则输出 `IMPOSSIBLE`
+> 多测，$1\leq n, m\leq 2e3, 0\leq k\leq\min(n + m, 2e3)$
+
+由于只能按照顺序取，因此如果能够知道在 $A$ 堆取出 $i$ 个，且在 $B$ 堆中取出 $j$ 个是可达的，就可以通过前缀和直接计算出这个方案的价值，然后枚举出最大价值即可，因此只需进行可达性判断即可
+
+定义 `f[i][j].first` 表示从 $A$ 堆取 $i$ 个，在 $B$ 堆取 $j$ 个，且最后一次从 $A$ 中取是否可达，`f[i][j].second` 类似定义
+
+```cpp
+struct Stuff {
+    ll val;
+    int flag;
+};
+
+void solve() {
+    int n, m, k;
+    cin >> n >> m >> k;
+
+    vector<Stuff> A(n + 1), B(m + 1);
+    vector<ll> preA(n + 1, 0), preB(m + 1, 0);
+
+    for (int i = 1; i <= n; ++i) {
+        cin >> A[i].val >> A[i].flag;
+        preA[i] = preA[i - 1] + A[i].val;
+    }
+    for (int j = 1; j <= m; ++j) {
+        cin >> B[j].val >> B[j].flag;
+        preB[j] = preB[j - 1] + B[j].val;
+    }
+
+    if (k == 0) {
+        cout << 0 << endl;
+        return;
+    }
+
+    int maxI = min(n, k), maxJ = min(m, k);
+    vector<vector<pair<bool, bool>>> f(
+        maxI + 1, vector<pair<bool, bool>>(maxJ + 1, {false, false})
+    );
+
+    // 第一件可以从任意一堆取
+    f[1][0].first = true;
+    f[0][1].second = true;
+
+    for (int i = 0; i <= maxI; ++i) {
+        for (int j = 0; j <= maxJ && i + j < k; ++j) {
+            auto [lastA, lastB] = f[i][j];
+
+            // 取 A[i + 1] 上次取 B 可以直接换堆，上次取 A 要检查 A[i]
+            if (i < maxI && (lastB || (lastA && A[i].flag == 0))) {
+                f[i + 1][j].first = true;
+            }
+            // 取 B[j + 1] 上次取 A 可以直接换堆，上次取 B 要检查 B[j]
+            if (j < maxJ && (lastA || (lastB && B[j].flag == 0))) {
+                f[i][j + 1].second = true;
+            }
+        }
+    }
+
+    ll ans = LLONG_MIN;
+    for (int i = 0; i <= maxI; ++i) {
+        int j = k - i;
+        if (j > maxJ) continue;
+        if (f[i][j].first || f[i][j].second) {
+            ans = max(ans, preA[i] + preB[j]);
+        }
+    }
+
+    if (ans == LLONG_MIN) {
+        cout << "IMPOSSIBLE" << endl;
+    } else {
+        cout << ans << endl;
+    }
+}
+```
 
 
