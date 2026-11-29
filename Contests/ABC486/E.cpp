@@ -8,38 +8,36 @@ using ull = unsigned long long;
 struct Edge {
     int u, v;
     ll w;
+    bool operator<(const Edge &ohter) const {
+        return w < ohter.w;
+    }
 };
 
 void solve() {
     int n, m; cin >> n >> m;
     vector<Edge> e(m);
     for (auto &[u, v, w] : e) cin >> u >> v >> w;
+    sort(e.begin(), e.end());
 
-    sort(e.begin(), e.end(), [&](const Edge &a, const Edge &b) {
-        return a.w < b.w;
-    });
-
-    vector<ll> dp(n + 1, 0), ndp(n + 1, -1);
-    vector<int> vis;
-
+    vector<ll> dp(n + 1, 0), next(n + 1, 0);
     for (int i = 0; i < m; ) {
-        int j = i;
-        while (j < m && e[j].w == e[i].w) ++j;
+        int j = i + 1;
+        while (j < m && e[i].w == e[j].w) ++j;
         for (int k = i; k < j; ++k) {
             int u = e[k].u, v = e[k].v;
             ll w = e[k].w;
-            if (ndp[u] < 0) vis.push_back(u);
-            if (ndp[v] < 0) vis.push_back(v);
-            ndp[v] = max(ndp[v], dp[u] + w);
-            ndp[u] = max(ndp[u], dp[v] + w);
+            next[u] = max(next[u], dp[v] + w);
+            next[v] = max(next[v], dp[u] + w);
         }
-        for (int x : vis) {
-            dp[x] = max(dp[x], ndp[x]);
-            ndp[x] = -1;
+        for (int k = i; k < j; ++k) {
+            int u = e[k].u, v = e[k].v;
+            dp[u] = max(dp[u], next[u]);
+            dp[v] = max(dp[v], next[v]);
+            next[u] = next[v] = 0;
         }
-        vis.clear();
         i = j;
     }
+
     cout << *max_element(dp.begin(), dp.end()) << endl;
 }
 

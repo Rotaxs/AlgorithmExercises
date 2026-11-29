@@ -81,3 +81,63 @@ for (int i = 1; i <= n; i++) {
         dp[j] = max(dp[j], dp[j - cost[i]] + val[i]);
 }
 ```
+
+## 图上 DP
+
+### 以顶点作为最后一个节点定义状态
+
+[**ABC486E Increasing Walk**](https://atcoder.jp/contests/abc486/tasks/abc486_e)
+
+> 题目大意：多测，给定一个 $n$ 顶点 $m$ 条边的带权图，求图上满足边权和严格递增的游走的最大边权和
+> $2 \leq n \leq 2e5, 1\leq m \leq 2e5, 1\leq u, v\leq n$
+
+首先对边按照边权进行排序，定义 `dp[u]` 表示游走到 `u` 时的最大边权和，加上排序，可以赋予其表示游走到 `u` 的最大边权和，且目前的最大边权为 `w` 的含义
+
+那么
+
+$$
+dp[u] = \max(dp[v] + w)
+$$
+
+注意边权相同的边，分组处理即可
+
+```cpp
+struct Edge {
+    int u, v;
+    ll w;
+    bool operator<(const Edge &ohter) const {
+        return w < ohter.w;
+    }
+};
+
+void solve() {
+    int n, m; cin >> n >> m;
+    vector<Edge> e(m);
+    for (auto &[u, v, w] : e) cin >> u >> v >> w;
+    sort(e.begin(), e.end());
+
+    vector<ll> dp(n + 1, 0), next(n + 1, 0);
+    for (int i = 0; i < m; ) {
+        int j = i + 1;
+        while (j < m && e[i].w == e[j].w) ++j;
+        for (int k = i; k < j; ++k) {
+            int u = e[k].u, v = e[k].v;
+            ll w = e[k].w;
+            next[u] = max(next[u], dp[v] + w);
+            next[v] = max(next[v], dp[u] + w);
+        }
+        for (int k = i; k < j; ++k) {
+            int u = e[k].u, v = e[k].v;
+            dp[u] = max(dp[u], next[u]);
+            dp[v] = max(dp[v], next[v]);
+            next[u] = next[v] = 0;
+        }
+        i = j;
+    }
+
+    cout << *max_element(dp.begin(), dp.end()) << endl;
+}
+```
+
+
+
