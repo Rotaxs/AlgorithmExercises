@@ -39,21 +39,23 @@ void solve() {
     b.erase(unique(b.begin(), b.end()), b.end());
     BIT bt(b.size());
 
-    int p = lower_bound(b.begin(), b.end(), s[0]) - b.begin();
-    bt.add(p, 1);
+    // +1 转化为 1-based
+    int p0 = lower_bound(b.begin(), b.end(), s[0]) - b.begin() + 1;
+    bt.add(p0, 1);
 
     ll ans = 0;
     for (int r = 1; r <= n; ++r) {
-        int low = lower_bound(b.begin(), b.end(), s[r] - R) - b.begin();
-        int high = upper_bound(b.begin(), b.end(), s[r] - L) - b.begin();
-        ans += bt.query(high) - bt.query(low);
-        int pos = lower_bound(b.begin(), b.end(), s[r]) - b.begin();
-        bt.add(pos, 1);
+        int high = upper_bound(b.begin(), b.end(), s[r] - L) - b.begin() + 1 - 1;
+        int low = lower_bound(b.begin(), b.end(), s[r] - R) - b.begin() + 1;
+        ans += bt.query(high) - bt.query(low - 1);
+        int p = lower_bound(b.begin(), b.end(), s[r]) - b.begin() + 1;
+        bt.add(p, 1);
     }
+
     cout << ans << endl;
 }
 
-int main() {
+int main() { 
     ios_base::sync_with_stdio(0);
     cin.tie(0);
 

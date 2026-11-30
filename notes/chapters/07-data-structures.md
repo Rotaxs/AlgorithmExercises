@@ -426,6 +426,18 @@ int main() {
 
 ## 树状数组
 
+理解树状数组，可以看这样一个例子
+
+要求原数组中区间 $[1, 13]$ 的和（1-based），考虑 $13 = (1101)_2 = 8 + 4 + 1$，因此，可以将 $[1, 13]$ 分为三个区间，且区间长度依次为 $8$，$4$，$1$，即 $[1, 13] = [1, 8] \cup [9, 12] \cup [13, 13]$
+
+能够发现，每个区间的范围都能写成 $[i - \text{lowbit(i)} + 1, i]$（即每个区间的长度都是 $i$ 的二进制表示中最后一个 $1$ 所代表的值，对应 $13$ 拆出来的 $8$，$4$，$1$），这也是 $\text{tree[i]}$ 的定义
+
+因此树状数组的区间查询可以直接通过拆二进制位理解
+
+考虑对原数组 $13$ 的位置加 $v$，则在 $\text{tree}$ 中就要对 $14$ 和 $16$ 等的位置加 $v$，实际上就是考虑后面的那些部分会包含 $13$
+
+由于每块的长度都是 $2$ 的幂次，因此下一块的长度可以在 $\text{lowbit(13)}$ 的基础上再加 $\text{lowbit(13)}$，即 $14$，再下一块就再加上 $\text{lowbit(14)}$，即 $16$，以此类推
+
 ### 单点修改 + 区间查询
 
 - **时间复杂度**：单次修改/查询 $O(\log n)$，建树 $O(n\log n)$
@@ -547,6 +559,95 @@ struct BIT {
         return query(r) - query(l - 1);
     }
 };
+```
+
+### 离散化 + 树状数组
+
+[**ABC484E Subsegment Sum Finder**](https://atcoder.jp/contests/abc484/tasks/abc484_e)
+
+> 题目大意：给定一个序列 $a$，求其中连续的和在 $L$ 和 $R$ （包含）之间的子序列的个数
+> 数据范围：$1\leq n\leq 3e5$, $-1e18 \leq L \leq R \leq 1e18$, $-1e12 \leq a_i \leq 1e12$
+
+考虑前缀和 $s[i]$ 表示 $[1, i]$ 的区间和，则可以枚举 $r$，找满足 $L\leq s[r] - s[l - 1] \leq R$ 的 $l$ 的个数，则 $s[r] - R \leq s[l - 1] \leq s[r] - L$，令 $j = l - 1$，则 $0 \leq j < r$
+
+$$s[r] - R \leq s[j] \leq s[r] - L$$
+
+可以用权值树状数组维护当前已有各个的前缀和的个数，考虑到 $a$ 的取值范围较大且有负数，而 $n$ 较小，需要先离散化
+
+需要注意的是，离散化后，需要先将 $s[0]$ 的权值加 $1$，因为前缀和数组是 1-based，且 $s[0] = 0$，当要计算 $[1, r]$ 的区间和时，用 $s[r] - s[1 - 1] = s[r] - s[0] = s[r]$，因此记录 $s[0] = 0$ 表明 $0$ 出现过一次
+
+此外，由于树状数组是 1-based，因此通过二分得到每个前缀和的位置后，要加 $1$ 转为 1-based
+
+```cpp
+#include <bits/stdc++.h>
+#define endl '\n'
+using namespace std;
+
+using ll = long long;
+using ull = unsigned long long;
+
+struct BIT {
+    int n;
+    vector<ll> tree;
+    BIT(int n) : n(n), tree(n + 1, 0) {}
+    int lowbit(int x) { return x & -x; }
+    void add(int i, ll v) {
+        while (i <= n) {
+            tree[i] += v;
+            i += lowbit(i);
+        }
+    }
+    ll query(int i) {
+        ll res = 0;
+        while (i >= 1) {
+            res += tree[i];
+            i -= lowbit(i);
+        }
+        return res;
+    }
+};
+
+void solve() {
+    ll n, L, R; cin >> n >> L >> R;
+    vector<ll> s(n + 1, 0);
+    for (int i = 1; i <= n; ++i) {
+        ll x; cin >> x;
+        s[i] = s[i - 1] + x;
+    }
+
+    vector<ll> b = s;
+    sort(b.begin(), b.end());
+    b.erase(unique(b.begin(), b.end()), b.end());
+    BIT bt(b.size());
+
+    int p0 = lower_bound(b.begin(), b.end(), s[0]) - b.begin() + 1;
+    bt.add(p0, 1);
+
+    ll ans = 0;
+    for (int r = 1; r <= n; ++r) {
+        // 找到最后一个小于等于 s[r] - L 数的位置
+        int high = upper_bound(b.begin(), b.end(), s[r] - L) - b.begin() + 1 - 1;
+        // 找到第一个大于等于 s[r] - R 数的位置
+        int low = lower_bound(b.begin(), b.end(), s[r] - R) - b.begin() + 1;
+        ans += bt.query(high) - bt.query(low - 1);
+        int p = lower_bound(b.begin(), b.end(), s[r]) - b.begin() + 1;
+        bt.add(p, 1);
+    }
+
+    cout << ans << endl;
+}
+
+int main() { 
+    ios_base::sync_with_stdio(0);
+    cin.tie(0);
+
+    int _ = 1;
+    // cin >> _;
+    while (_--)
+        solve();
+
+    return 0;
+}
 ```
 
 ## 线段树
