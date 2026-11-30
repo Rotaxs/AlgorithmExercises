@@ -1,39 +1,39 @@
 {
   "luogu": {
     "account": "1817237",
-    "count": 359,
-    "updated_at": "2026-11-30 16:33:53",
+    "count": 360,
+    "updated_at": "2026-11-30 22:52:38",
     "status": "ok"
   },
   "nowcoder": {
     "account": "439254888",
     "count": 162,
-    "updated_at": "2026-11-30 16:33:53",
+    "updated_at": "2026-11-30 22:52:38",
     "status": "ok",
     "count_scope": "acm-main-team-v1"
   },
   "leetcode": {
     "account": "rotaxis",
     "count": 9,
-    "updated_at": "2026-11-30 16:33:53",
+    "updated_at": "2026-11-30 22:52:38",
     "status": "ok"
   },
   "codeforces": {
     "account": "rotaxis",
-    "count": 150,
-    "updated_at": "2026-11-30 16:33:53",
+    "count": 154,
+    "updated_at": "2026-11-30 22:52:38",
     "status": "ok"
   },
   "atcoder": {
     "account": "rotas",
-    "count": 65,
-    "updated_at": "2026-11-30 16:33:53",
+    "count": 66,
+    "updated_at": "2026-11-30 22:52:38",
     "status": "ok"
   },
   "vjudge": {
     "account": "rotas",
     "count": 20,
-    "updated_at": "2026-11-30 16:33:53",
+    "updated_at": "2026-11-30 22:52:38",
     "status": "ok"
   }
 }
