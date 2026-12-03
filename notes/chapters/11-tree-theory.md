@@ -191,7 +191,9 @@ int getDiameter(int root = 1) {
 }
 ```
 
-## 子树大小
+## 树形 DP
+
+### 子树大小
 
 - **时间复杂度**：$O(n)$
 - 核心是使用树形 dp，表示以某个节点（一般是 1）为树的根时，某一点极其子树的大小
@@ -250,7 +252,7 @@ void solve() {
 }
 ```
 
-## 最大匹配边数量
+### 最大匹配边数量
 
 - **时间复杂度**：$O(n)$
 
@@ -301,6 +303,74 @@ void solve() {
     }
 
     cout << max(f[1][0], f[1][1]) << endl;
+}
+```
+
+### 一些题
+
+[**GYM106849L Lookout Towers**](https://codeforces.com/gym/106849/problem/L)
+
+> 题目大意：给定一颗 $n$ 个节点的无权树，树上有若干个节点被标记为塔（用 0/1 给出，1 表示塔），求树上任意两个塔的最小距离，和满足这个最小距离的塔的对数
+> 数据范围：$2 \leq n \leq 2e5$
+
+考虑树形 dp，选定 $1$ 节点为根节点，定义 $d[u]$ 表示 $u$ 到其子树中的塔的最小距离，$c[u]$ 表示满足这个距离的节点的个数，则当 $u$ 是塔时，可初始化 $d[u] = 0$，$c[u] = 1$，显然有下面的递推
+
+$$
+d[u] = \min_{v\in \text{child}[u]}d[v] + 1\\
+c[u] = \sum_{v\in \text{child}[u]}[d[v] + 1 = d[u]]
+$$
+
+两座塔的最小距离可以用 $d[u] + d[v] + 1$ 求得，而为了避免 $u$ 到塔的路径与 $v$ 到塔的路径重合，需要先更新 `ans_d` 再更新 $d[u]$
+
+- 当 `ans_d = d[u] + d[v] + 1` 时，新的 $v$ 的贡献为 $c[u]c[v]$
+- 当 `ans_d > d[u] + d[v] + 1` 是，`ans_c` 从 $c[u]c[v]$ 开始重新统计
+
+```cpp
+void solve() {
+    int n; cin >> n;
+    vector<int> isTower(n + 1);
+    for (int i = 1; i <= n; ++i) {
+        cin >> isTower[i];
+    }
+
+    vector<vector<int>> e(n + 1);
+    for (int i = 1; i <= n - 1; ++i) {
+        int u, v; cin >> u >> v;
+        e[u].push_back(v);
+        e[v].push_back(u);
+    }
+
+    vector<int> d(n + 1, n);
+    vector<ll> c(n + 1, 0);
+    int ans_d = n;
+    ll ans_c = 0;
+
+    function<void(int, int)> dfs = [&](int u, int fa) -> void {
+        if (isTower[u]) {
+            d[u] = 0;
+            c[u] = 1;
+        }
+        for (int v : e[u]) {
+            if (v == fa) continue;
+            dfs(v, u);
+            int dist = d[u] + d[v] + 1;
+            if (ans_d == dist) {
+                ans_c += 1ll * c[u] * c[v];
+            } else if (dist < ans_d) {
+                ans_d = dist;
+                ans_c = 1ll * c[u] * c[v];
+            }
+            if (d[v] + 1 < d[u]) {
+                d[u] = d[v] + 1;
+                c[u] = c[v];
+            } else if (d[v] + 1 == d[u]) {
+                c[u] += c[v];
+            }
+        }
+    };
+
+    dfs(1, 0);
+    cout << ans_d << ' ' << ans_c << endl;
 }
 ```
 
