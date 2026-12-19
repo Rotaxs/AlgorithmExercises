@@ -2,38 +2,38 @@
   "luogu": {
     "account": "1817237",
     "count": 360,
-    "updated_at": "2026-12-18 13:30:09",
+    "updated_at": "2026-12-19 13:21:28",
     "status": "ok"
   },
   "nowcoder": {
     "account": "439254888",
     "count": 176,
-    "updated_at": "2026-12-18 13:30:09",
+    "updated_at": "2026-12-19 13:21:28",
     "status": "ok",
     "count_scope": "acm-main-team-v1"
   },
   "leetcode": {
     "account": "rotaxis",
     "count": 9,
-    "updated_at": "2026-12-18 13:30:09",
+    "updated_at": "2026-12-19 13:21:28",
     "status": "ok"
   },
   "codeforces": {
     "account": "rotaxis",
-    "count": 163,
-    "updated_at": "2026-12-18 13:30:09",
+    "count": 168,
+    "updated_at": "2026-12-19 13:21:28",
     "status": "ok"
   },
   "atcoder": {
     "account": "rotas",
     "count": 67,
-    "updated_at": "2026-12-18 13:30:09",
+    "updated_at": "2026-12-19 13:21:28",
     "status": "ok"
   },
   "vjudge": {
     "account": "rotas",
     "count": 20,
-    "updated_at": "2026-12-18 13:30:09",
+    "updated_at": "2026-12-19 13:21:28",
     "status": "ok"
   }
 }
