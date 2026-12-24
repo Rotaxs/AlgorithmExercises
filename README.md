@@ -7,14 +7,14 @@
 
 | 平台 | 账号 | 通过题数 | 上次成功更新（北京时间） | 状态 |
 | --- | --- | ---: | --- | --- |
-| 洛谷 | [1817237](https://www.luogu.com.cn/user/1817237) | 360 | 2026-12-23 14:08:25 | 正常 |
-| 牛客 | [439254888](https://ac.nowcoder.com/acm/contest/profile/439254888) | 183 | 2026-12-23 14:08:25 | 正常 |
-| 力扣中国站 | [rotaxis](https://leetcode.cn/u/rotaxis/) | 9 | 2026-12-23 14:08:25 | 正常 |
-| Codeforces | [rotaxis](https://codeforces.com/profile/rotaxis) | 171 | 2026-12-23 14:08:25 | 正常 |
-| AtCoder | [rotas](https://atcoder.jp/users/rotas) | 67 | 2026-12-23 14:08:25 | 正常 |
-| VJudge | [rotas](https://vjudge.net/user/rotas) | 20 | 2026-12-23 14:08:25 | 正常 |
+| 洛谷 | [1817237](https://www.luogu.com.cn/user/1817237) | 360 | 2026-12-24 14:15:41 | 正常 |
+| 牛客 | [439254888](https://ac.nowcoder.com/acm/contest/profile/439254888) | 188 | 2026-12-24 14:15:41 | 正常 |
+| 力扣中国站 | [rotaxis](https://leetcode.cn/u/rotaxis/) | 9 | 2026-12-24 14:15:41 | 正常 |
+| Codeforces | [rotaxis](https://codeforces.com/profile/rotaxis) | 171 | 2026-12-24 14:15:41 | 正常 |
+| AtCoder | [rotas](https://atcoder.jp/users/rotas) | 67 | 2026-12-24 14:15:41 | 正常 |
+| VJudge | [rotas](https://vjudge.net/user/rotas) | 20 | 2026-12-24 14:15:41 | 正常 |
 
-**总通过题数：810**
+**总通过题数：815**
 <!-- OJ-STATS:END -->
 
 ## 仓库内容
